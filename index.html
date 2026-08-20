@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pumpkins.food — Bantama, Kumasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#171412;
+    --paper:#F6F1E7;
+    --paper-dim:#EBE3D2;
+    --burnt:#C1571F;
+    --burnt-dark:#8F3F14;
+    --citrus:#C7D62B;
+    --citrus-dark:#5B6212;
+    --muted:#7A7368;
+    --line:rgba(23,20,18,0.14);
+    --font-display:'Space Grotesk', sans-serif;
+    --font-voice:'Instrument Serif', serif;
+    --font-mono:'JetBrains Mono', monospace;
+    --max:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--font-display);background:var(--paper);color:var(--ink);line-height:1.5;overflow-x:hidden;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px;}
+
+  .img-slot{position:relative;width:100%;height:100%;background:var(--paper-dim);display:flex;align-items:center;justify-content:center;}
+  .img-slot .ph{border:1px dashed #B7AD9B;margin:8px;padding:14px;text-align:center;color:var(--muted);font-family:var(--font-mono);font-size:10px;line-height:1.6;}
+  .img-slot .ph b{display:block;color:var(--ink);font-family:var(--font-display);font-size:12.5px;font-weight:600;margin-bottom:4px;}
+
+  /* Marquee ticker */
+  .ticker{background:var(--ink);color:var(--citrus);overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);}
+  .ticker-track{display:inline-flex;animation:scroll 26s linear infinite;padding:10px 0;}
+  .ticker-track span{font-family:var(--font-mono);font-size:12px;letter-spacing:0.06em;padding:0 22px;text-transform:uppercase;}
+  .ticker-track span::after{content:'✺';margin-left:22px;color:var(--burnt);}
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  @media (prefers-reduced-motion:reduce){ .ticker-track{animation:none;} }
+
+  /* Nav */
+  header{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:2px solid var(--ink);}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;}
+  .brand-lockup{display:flex;align-items:baseline;gap:2px;}
+  .brand-name{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing:-0.02em;text-transform:lowercase;}
+  .brand-dot{font-family:var(--font-voice);font-style:italic;font-size:20px;color:var(--burnt);}
+  .nav-links{display:none;gap:26px;font-size:14px;font-weight:500;}
+  @media(min-width:760px){ .nav-links{display:flex;} }
+  .nav-links a{position:relative;}
+  .nav-links a:hover{color:var(--burnt);}
+  .nav-cta{background:var(--ink);color:var(--paper);padding:10px 20px;font-size:13.5px;font-weight:600;border-radius:2px;transform:rotate(-1deg);display:inline-block;transition:transform .2s ease,background .2s ease;}
+  .nav-cta:hover{transform:rotate(0deg);background:var(--burnt);}
+
+  /* Hero */
+  .hero{padding:60px 0 0;position:relative;}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:36px;}
+  @media(min-width:900px){ .hero-grid{grid-template-columns:1.05fr 0.95fr;align-items:center;gap:20px;} }
+  .stamp{
+    display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+    width:96px;height:96px;border:2px solid var(--ink);border-radius:50%;
+    transform:rotate(-8deg);font-family:var(--font-mono);text-align:center;
+    position:absolute;top:8px;right:28px;background:var(--paper);z-index:5;
+  }
+  .stamp b{font-size:18px;font-weight:700;line-height:1;}
+  .stamp span{font-size:8.5px;color:var(--muted);margin-top:2px;line-height:1.3;}
+  .hero-copy{position:relative;}
+  .hero-eyebrow{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:0.12em;color:var(--burnt-dark);margin-bottom:14px;}
+  .hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(42px,7.4vw,80px);line-height:0.94;letter-spacing:-0.03em;text-transform:lowercase;}
+  .hero h1 .accent{color:var(--burnt);}
+  .hero-tag{font-family:var(--font-voice);font-style:italic;font-size:clamp(22px,3vw,30px);color:var(--ink);margin-top:10px;}
+  .hero-sub{margin-top:20px;color:var(--muted);max-width:42ch;font-size:16px;}
+  .hero-actions{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;}
+  .btn-primary{background:var(--burnt);color:var(--paper);padding:14px 26px;font-weight:600;font-size:14.5px;border-radius:2px;display:inline-block;transition:background .2s ease,transform .2s ease;}
+  .btn-primary:hover{background:var(--burnt-dark);transform:translateY(-2px);}
+  .btn-outline{border:2px solid var(--ink);color:var(--ink);padding:12px 24px;font-weight:600;font-size:14.5px;border-radius:2px;transition:background .2s ease,color .2s ease;}
+  .btn-outline:hover{background:var(--ink);color:var(--paper);}
+
+  .hero-media{position:relative;aspect-ratio:5/4;border:2px solid var(--ink);border-radius:4px;overflow:hidden;transform:rotate(1.4deg);}
+  .hero-media img{width:100%;height:100%;object-fit:cover;}
+  .hero-media-caption{
+    position:absolute;bottom:0;left:0;right:0;background:var(--ink);color:var(--paper);
+    font-family:var(--font-mono);font-size:11px;padding:8px 12px;letter-spacing:0.02em;
+  }
+
+  /* Squiggle divider */
+  .squiggle{height:22px;margin:0 auto;max-width:200px;}
+  .squiggle svg{width:100%;height:100%;}
+  .squiggle path{fill:none;stroke:var(--burnt);stroke-width:3;stroke-linecap:round;}
+
+  section{padding:88px 0;}
+  .section-tag{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:0.12em;color:var(--burnt-dark);margin-bottom:10px;}
+  .section-title{font-family:var(--font-display);font-weight:700;font-size:clamp(30px,4.2vw,46px);text-transform:lowercase;letter-spacing:-0.02em;}
+  .section-title .accent{color:var(--burnt);}
+
+  /* Amenities strip */
+  .amenities{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;}
+  .amenity-pill{border:1.5px solid var(--ink);padding:8px 16px;border-radius:999px;font-size:13px;font-weight:500;background:var(--paper);}
+
+  /* Known-for bento grid */
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:160px;gap:14px;margin-top:44px;}
+  @media(max-width:800px){ .bento{grid-template-columns:repeat(2,1fr);} }
+  .bento-card{
+    border:2px solid var(--ink);border-radius:4px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;
+    background:var(--paper);position:relative;overflow:hidden;
+  }
+  .bento-card.big{grid-column:span 2;grid-row:span 2;}
+  .bento-card.burnt{background:var(--burnt);color:var(--paper);}
+  .bento-card.citrus{background:var(--citrus);color:var(--citrus-dark);}
+  .bento-num{font-family:var(--font-mono);font-size:11px;opacity:0.7;}
+  .bento-title{font-family:var(--font-display);font-weight:700;font-size:22px;text-transform:lowercase;}
+  .bento-card.big .bento-title{font-size:32px;}
+  .bento-desc{font-size:13px;margin-top:6px;opacity:0.85;}
+
+  /* Gallery */
+  .gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+  @media(min-width:720px){ .gallery-grid{grid-template-columns:repeat(4,1fr);} }
+  .gallery-item{aspect-ratio:1/1;border:2px solid var(--ink);border-radius:4px;overflow:hidden;}
+  .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease;}
+  .gallery-item:hover img{transform:scale(1.06);}
+
+  /* Reviews / trust */
+  .trust-band{background:var(--ink);color:var(--paper);}
+  .trust-inner{display:grid;grid-template-columns:1fr;gap:34px;align-items:center;}
+  @media(min-width:800px){ .trust-inner{grid-template-columns:auto 1fr;gap:56px;} }
+  .rating-block{text-align:center;}
+  .rating-num{font-family:var(--font-display);font-weight:700;font-size:64px;line-height:1;}
+  .rating-stars{color:var(--citrus);font-size:18px;margin-top:6px;letter-spacing:2px;}
+  .rating-count{color:#B9B0A3;font-size:13px;margin-top:6px;font-family:var(--font-mono);}
+  .trust-quote{font-family:var(--font-voice);font-style:italic;font-size:clamp(20px,2.6vw,28px);line-height:1.4;color:var(--paper);}
+  .trust-quote span{color:var(--citrus);}
+
+  /* Visit */
+  .visit-grid{display:grid;grid-template-columns:1fr;gap:28px;margin-top:44px;}
+  @media(min-width:860px){ .visit-grid{grid-template-columns:1fr 1fr;} }
+  .visit-card{border:2px solid var(--ink);border-radius:4px;padding:30px;background:var(--paper);}
+  .visit-card h3{font-family:var(--font-display);font-weight:700;font-size:19px;text-transform:lowercase;margin-bottom:18px;}
+  .contact-row{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;}
+  .contact-row:last-child{border-bottom:none;}
+  .contact-label{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);width:78px;flex-shrink:0;padding-top:2px;}
+  .contact-value a{color:var(--burnt-dark);font-weight:600;}
+  .contact-value a:hover{text-decoration:underline;}
+  .order-list{display:flex;flex-direction:column;gap:12px;}
+  .order-btn{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--ink);border-radius:4px;padding:16px 18px;font-weight:600;font-size:14.5px;transition:background .2s ease,color .2s ease;}
+  .order-btn:hover{background:var(--ink);color:var(--paper);}
+  .order-btn small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:3px;}
+  .order-btn:hover small{color:#C9C0B1;}
+
+  footer{border-top:2px solid var(--ink);padding:0;}
+  .footer-marquee{background:var(--citrus);color:var(--citrus-dark);overflow:hidden;white-space:nowrap;}
+  .footer-marquee .ticker-track{animation-duration:20s;}
+  .footer-marquee .ticker-track span{font-family:var(--font-display);font-weight:700;font-size:15px;text-transform:lowercase;}
+  .footer-marquee .ticker-track span::after{content:'●';color:var(--citrus-dark);opacity:0.5;}
+  .footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;padding:26px 0;font-size:12.5px;color:var(--muted);}
+  .footer-social{display:flex;gap:18px;}
+  .footer-social a{font-weight:600;color:var(--ink);}
+  .footer-social a:hover{color:var(--burnt);}
+</style>
+</head>
+<body>
+
+<div class="ticker"><div class="ticker-track" id="ticker-top"></div></div>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="brand-lockup">
+        <span class="brand-name" id="brand-name"></span><span class="brand-dot">.food</span>
+      </div>
+      <div class="nav-links" id="nav-links"></div>
+      <a class="nav-cta" id="nav-cta" href="#"></a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-eyebrow" id="hero-eyebrow"></div>
+        <h1 id="hero-headline"></h1>
+        <p class="hero-tag" id="hero-tag"></p>
+        <p class="hero-sub" id="hero-sub"></p>
+        <div class="hero-actions" id="hero-actions"></div>
+      </div>
+      <div style="position:relative;">
+        <div class="stamp" id="hero-stamp"></div>
+        <div class="hero-media" id="hero-media"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="squiggle">
+  <svg viewBox="0 0 200 22" preserveAspectRatio="none"><path d="M0 14 Q 15 2 30 14 T 60 14 T 90 14 T 120 14 T 150 14 T 180 14 T 200 14"/></svg>
+</div>
+
+<section id="known-for">
+  <div class="wrap">
+    <div class="section-tag" id="known-eyebrow"></div>
+    <h2 class="section-title" id="known-title"></h2>
+    <div class="amenities" id="amenities"></div>
+    <div class="bento" id="bento-grid"></div>
+  </div>
+</section>
+
+<section class="trust-band">
+  <div class="wrap trust-inner">
+    <div class="rating-block">
+      <div class="rating-num" id="rating-num"></div>
+      <div class="rating-stars" id="rating-stars"></div>
+      <div class="rating-count" id="rating-count"></div>
+    </div>
+    <p class="trust-quote" id="trust-quote"></p>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-tag" id="gallery-eyebrow"></div>
+    <h2 class="section-title" id="gallery-title"></h2>
+    <div class="gallery-grid" id="gallery-grid" style="margin-top:36px;"></div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="section-tag" id="visit-eyebrow"></div>
+    <h2 class="section-title" id="visit-title"></h2>
+    <div class="visit-grid">
+      <div class="visit-card">
+        <h3 id="contact-heading"></h3>
+        <div id="contact-list"></div>
+      </div>
+      <div class="visit-card">
+        <h3 id="order-heading"></h3>
+        <div class="order-list" id="order-buttons"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-marquee"><div class="ticker-track" id="ticker-bottom"></div></div>
+  <div class="wrap footer-bottom">
+    <span id="footer-text"></span>
+    <div class="footer-social" id="footer-social"></div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   CONFIG — edit everything below, then just save the file.
+   Nothing under the "RENDER (do not edit)" line needs to change.
+   ============================================================ */
+const CONFIG = {
+
+  brand: "pumpkins",
+
+  ticker: ["good food", "positive vibes", "cocktails", "smoothies", "shawarma", "vegan friendly"],
+
+  nav: [
+    { label: "Known for", href: "#known-for" },
+    { label: "Gallery",   href: "#gallery" },
+    { label: "Visit",     href: "#visit" }
+  ],
+  navCta: { label: "Order now", href: "tel:+233543733767" },
+
+  hero: {
+    eyebrow: "Bantama · Kumasi",
+    headlinePlain: "grill, cocktails ",
+    headlineAccent: "and more",
+    tag: "the lungs of Kumasi.",
+    sub: "Dine-in, takeout, or delivery — shawarma, grilled plates, cocktails and smoothies opposite the MTN office in Bantama.",
+    primaryCta: { label: "Call to order", href: "tel:+233543733767" },
+    secondaryCta: { label: "Get directions", href: "https://maps.google.com/?q=406+Bantama+High+St+Kumasi" },
+    stamp: { top: "4.3", bottom: "61 reviews" },
+    // Leave empty for a placeholder box. NOTE: Google-hosted thumbnail
+    // links (lh3.googleusercontent.com) are session-based and can expire —
+    // replace with your own photo before this goes live.
+    image: "",
+    imageCaption: "Bantama, Kumasi · opposite the MTN office"
+  },
+
+  amenities: ["Great cocktails", "Vegan options", "Wi-Fi", "Dine-in", "Take-out", "Delivery"],
+
+  knownFor: {
+    eyebrow: "What we're known for",
+    title: "on the menu",
+    items: [
+      { big: true,  tag: "House favorite", title: "shawarma", desc: "The dish people specifically come back for." },
+      { big: false, tag: "Bar",     title: "cocktails", desc: "Great cocktails, made properly." },
+      { big: false, tag: "Fresh",   title: "smoothies", desc: "Amazing smoothies, blended daily." },
+      { big: false, tag: "Kitchen", title: "grill & more", desc: "Grilled plates and local favorites." },
+      { big: false, tag: "Inclusive", title: "vegan options", desc: "Plant-based dishes on request." }
+    ]
+  },
+
+  trust: {
+    ratingNum: "4.3",
+    stars: "★★★★☆",
+    reviewCount: "61 Google reviews",
+    quote: "Good food and <span>positive vibes</span> — that's the whole idea."
+  },
+
+  // 4 image slots
+  gallery: {
+    eyebrow: "A look inside",
+    title: "gallery",
+    items: [
+      { image: "", alt: "Dish at Pumpkins" },
+      { image: "", alt: "Interior seating" },
+      { image: "", alt: "Cocktail" },
+      { image: "", alt: "Bar area" }
+    ]
+  },
+
+  visit: {
+    eyebrow: "Get in touch",
+    title: "visit or order",
+    contactHeading: "Contact",
+    contact: [
+      { label: "Address", value: "406 Bantama High St, opposite the MTN office, Bantama, Kumasi", href: "https://maps.google.com/?q=406+Bantama+High+St+Kumasi" },
+      { label: "Call",    value: "054 373 3767", href: "tel:+233543733767" },
+      { label: "Hours",   value: "Open daily · Closes 1:30 AM" }
+    ],
+    orderHeading: "Order",
+    orderOptions: [
+      { label: "Call the shop", sub: "054 373 3767", href: "tel:+233543733767" },
+      { label: "Message on Instagram", sub: "@pumpkins.food", href: "https://www.instagram.com/pumpkins.food/" },
+      { label: "Get directions", sub: "406 Bantama High St, Kumasi", href: "https://maps.google.com/?q=406+Bantama+High+St+Kumasi" }
+    ]
+  },
+
+  footerTicker: ["good food", "positive vibes", "come hungry", "leave happy"],
+
+  footer: {
+    text: "© 2026 Pumpkins.food · Bantama, Kumasi",
+    social: [
+      { label: "Instagram", href: "https://www.instagram.com/pumpkins.food/" }
+    ]
+  }
+};
+
+/* ============================================================
+   RENDER (do not edit) — reads CONFIG above and builds the page
+   ============================================================ */
+function el(html){ const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content; }
+
+function mediaSlot(image, alt, slotLabel, size){
+  if (image){
+    return `<img src="${image}" alt="${alt || ''}" onerror="this.parentElement.innerHTML = placeholderHTML('${slotLabel}','${size||''}')">`;
+  }
+  return placeholderHTML(slotLabel, size);
+}
+function placeholderHTML(label, size){
+  return `<div class="img-slot"><div class="ph"><b>${label}</b>Set image path in CONFIG${size ? '<br>Suggested ' + size : ''}</div></div>`;
+}
+
+function render(){
+  const c = CONFIG;
+
+  const tickerHTML = (arr) => (arr.concat(arr)).map(t => `<span>${t}</span>`).join('');
+  document.getElementById('ticker-top').innerHTML = tickerHTML(c.ticker);
+  document.getElementById('ticker-bottom').innerHTML = tickerHTML(c.footerTicker);
+
+  document.getElementById('brand-name').textContent = c.brand;
+  document.getElementById('nav-links').append(el(c.nav.map(n => `<a href="${n.href}">${n.label}</a>`).join('')));
+  const navCta = document.getElementById('nav-cta');
+  navCta.href = c.navCta.href; navCta.textContent = c.navCta.label;
+
+  document.getElementById('hero-eyebrow').textContent = c.hero.eyebrow;
+  document.getElementById('hero-headline').innerHTML = `${c.hero.headlinePlain}<span class="accent">${c.hero.headlineAccent}</span>`;
+  document.getElementById('hero-tag').textContent = c.hero.tag;
+  document.getElementById('hero-sub').textContent = c.hero.sub;
+  document.getElementById('hero-actions').append(el(`
+    <a href="${c.hero.primaryCta.href}" class="btn-primary">${c.hero.primaryCta.label}</a>
+    <a href="${c.hero.secondaryCta.href}" class="btn-outline" target="_blank" rel="noopener">${c.hero.secondaryCta.label}</a>
+  `));
+  document.getElementById('hero-stamp').innerHTML = `<b>${c.hero.stamp.top}★</b><span>${c.hero.stamp.bottom}</span>`;
+  document.getElementById('hero-media').innerHTML = mediaSlot(c.hero.image, 'Hero photo', 'Hero image', '1200×960') +
+    `<div class="hero-media-caption">${c.hero.imageCaption}</div>`;
+
+  document.getElementById('amenities').append(el(
+    c.amenities.map(a => `<span class="amenity-pill">${a}</span>`).join('')
+  ));
+
+  document.getElementById('known-eyebrow').textContent = c.knownFor.eyebrow;
+  document.getElementById('known-title').textContent = c.knownFor.title;
+  document.getElementById('bento-grid').append(el(
+    c.knownFor.items.map((it, i) => {
+      const cls = ['bento-card'];
+      if (it.big) cls.push('big');
+      if (i === 1) cls.push('burnt');
+      if (i === 4) cls.push('citrus');
+      return `
+      <div class="${cls.join(' ')}">
+        <span class="bento-num">${String(i+1).padStart(2,'0')} / ${it.tag}</span>
+        <div>
+          <div class="bento-title">${it.title}</div>
+          <div class="bento-desc">${it.desc}</div>
+        </div>
+      </div>`;
+    }).join('')
+  ));
+
+  document.getElementById('rating-num').textContent = c.trust.ratingNum;
+  document.getElementById('rating-stars').textContent = c.trust.stars;
+  document.getElementById('rating-count').textContent = c.trust.reviewCount;
+  document.getElementById('trust-quote').innerHTML = `"${c.trust.quote}"`;
+
+  document.getElementById('gallery-eyebrow').textContent = c.gallery.eyebrow;
+  document.getElementById('gallery-title').textContent = c.gallery.title;
+  document.getElementById('gallery-grid').append(el(
+    c.gallery.items.map((g, i) => `<div class="gallery-item">${mediaSlot(g.image, g.alt, 'Image ' + (i+1), '600×600')}</div>`).join('')
+  ));
+
+  document.getElementById('visit-eyebrow').textContent = c.visit.eyebrow;
+  document.getElementById('visit-title').textContent = c.visit.title;
+  document.getElementById('contact-heading').textContent = c.visit.contactHeading;
+  document.getElementById('contact-list').append(el(
+    c.visit.contact.map(row => `
+      <div class="contact-row">
+        <span class="contact-label">${row.label}</span>
+        <span class="contact-value">${row.href ? `<a href="${row.href}" target="_blank" rel="noopener">${row.value}</a>` : row.value}</span>
+      </div>`).join('')
+  ));
+  document.getElementById('order-heading').textContent = c.visit.orderHeading;
+  document.getElementById('order-buttons').append(el(
+    c.visit.orderOptions.map(o => `
+      <a class="order-btn" href="${o.href}" target="_blank" rel="noopener">
+        <span>${o.label}<small>${o.sub}</small></span>
+        <span>→</span>
+      </a>`).join('')
+  ));
+
+  document.getElementById('footer-text').textContent = c.footer.text;
+  document.getElementById('footer-social').append(el(
+    c.footer.social.map(s => `<a href="${s.href}" target="_blank" rel="noopener">${s.label}</a>`).join('')
+  ));
+}
+
+render();
+</script>
+
+</body>
+</html>
